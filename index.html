@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e8e8e8;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 3rem;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle { color: #a0a0a0; margin-bottom: 2rem; font-size: 0.95rem; }
+        .badge {
+            display: inline-block;
+            background: rgba(0, 210, 255, 0.15);
+            border: 1px solid #00d2ff;
+            color: #00d2ff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 0.25rem;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        .info-card label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+        .info-card p { font-size: 1rem; margin-top: 0.25rem; color: #fff; }
+        .stack { margin-top: 1.5rem; }
+        .stack h3 { font-size: 0.85rem; color: #888; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+        .status { color: #4ade80; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ app_name }}</h1>
+        <p class="subtitle">CI/CD Pipeline Automation with Jenkins, Docker &amp; Kubernetes</p>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <label>Status</label>
+                <p class="status">&#9679; Running</p>
+            </div>
+            <div class="info-card">
+                <label>Version</label>
+                <p>{{ version }}</p>
+            </div>
+            <div class="info-card">
+                <label>Environment</label>
+                <p>{{ environment }}</p>
+            </div>
+            <div class="info-card">
+                <label>Host</label>
+                <p>{{ hostname }}</p>
+            </div>
+        </div>
+
+        <div class="stack">
+            <h3>Technology Stack</h3>
+            <span class="badge">Python Flask</span>
+            <span class="badge">Docker</span>
+            <span class="badge">Jenkins</span>
+            <span class="badge">GitHub</span>
+            <span class="badge">AWS EC2</span>
+            <span class="badge">Kubernetes</span>
+        </div>
+    </div>
+</body>
+</html>

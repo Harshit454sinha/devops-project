@@ -1,0 +1,84 @@
+pipeline {
+    agent any
+
+    environment {
+        APP_NAME = 'devops-cicd-flask-app'
+        DOCKER_IMAGE = "${APP_NAME}:${BUILD_NUMBER}"
+        DOCKER_LATEST = "${APP_NAME}:latest"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Pulling source code from GitHub...'
+                checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                echo 'Installing Python dependencies...'
+                sh '''
+                    python3 -m venv venv
+                    . venv/bin/activate
+                    pip install --upgrade pip
+                    pip install -r requirements.txt
+                '''
+            }
+        }
+
+        stage('Run Tests') {
+            steps {
+                echo 'Running unit tests...'
+                sh '''
+                    . venv/bin/activate
+                    pytest tests/ -v --tb=short
+                '''
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                echo 'Building Docker image...'
+                sh "docker build -t ${DOCKER_IMAGE} -t ${DOCKER_LATEST} ."
+            }
+        }
+
+        stage('Push Docker Image (Local Registry)') {
+            steps {
+                echo 'Tagging and saving Docker image locally...'
+                sh '''
+                    docker tag ${DOCKER_IMAGE} localhost:5000/${APP_NAME}:${BUILD_NUMBER} || true
+                    docker tag ${DOCKER_LATEST} localhost:5000/${APP_NAME}:latest || true
+                    echo "Docker image built: ${DOCKER_IMAGE}"
+                    docker images | grep ${APP_NAME}
+                '''
+            }
+        }
+
+        stage('Deploy to EC2') {
+            when {
+                branch 'main'
+            }
+            steps {
+                echo 'Deploying to AWS EC2...'
+                sh '''
+                    chmod +x scripts/deploy.sh
+                    ./scripts/deploy.sh ${BUILD_NUMBER}
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed. Check logs for details.'
+        }
+        always {
+            cleanWs()
+        }
+    }
+}
